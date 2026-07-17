@@ -9,7 +9,19 @@
 :root{--bg:#050810;--panel:#080d1a;--border:#1a2540;--accent:#00ffaa;--accent2:#ff6b35;--accent3:#7b5ea7;--text:#c8d8f0;--dim:#4a5a7a;--glow:0 0 12px #00ffaa55;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;height:100vh;display:flex;overflow:hidden;}
-#left-panel{width:272px;min-width:272px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:10px;gap:7px;overflow-y:auto;}
+#left-panel{
+  width:272px;
+  min-width:272px;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:10px;
+  gap:7px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
 .panel-title{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--border);text-shadow:var(--glow);}
 .ctrl-group{display:flex;flex-direction:column;gap:4px;}
 .ctrl-label{font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;}
@@ -22,8 +34,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
 .btn.danger{border-color:var(--accent2);color:var(--accent2);}
 .btn.danger:hover{background:var(--accent2);color:var(--bg);}
 #dna-viewer{flex:1;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden;}
-#dna-placeholder{color:var(--dim);font-size:9px;letter-spacing:1px;line-height:1.9;padding:6px 0;}
-#dna-content{display:none;overflow-y:auto;flex:1;}
+#dna-placeholder{
+  color:var(--dim);
+  font-size:9px;
+  letter-spacing:1px;
+  line-height:1.7;
+  padding:6px 0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
+#dna-content{
+  display:none;
+  overflow-y:auto;
+  flex:1;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
 .dna-section{background:#0a1020;border:1px solid var(--border);padding:7px;border-radius:2px;margin-bottom:5px;}
 .dna-section-title{font-size:8px;letter-spacing:2px;color:var(--accent3);margin-bottom:5px;text-transform:uppercase;}
 .dna-strand{font-size:8px;color:var(--accent);line-height:2;word-break:break-all;}
@@ -32,7 +59,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
 .dna-field{display:flex;justify-content:space-between;font-size:9px;padding:2px 0;border-bottom:1px solid #1a2530;}
 .dna-field:last-child{border-bottom:none;}
 .dna-field-label{color:var(--dim);}
-.dna-field-value{color:var(--accent);}
+.dna-field-value{color:var(--accent);display:flex;align-items:center;}
 #stats-bar{display:flex;flex-direction:column;gap:3px;padding:6px;background:#0a1020;border:1px solid var(--border);}
 .stat-row{display:flex;justify-content:space-between;font-size:9px;}
 .stat-label{color:var(--dim);}
@@ -62,7 +89,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
   </div>
   <div class="ctrl-group">
     <div class="ctrl-label">Simulaation nopeus</div>
-    <div class="ctrl-row"><input type="range" id="sl-speed" min="1" max="8" value="2"><span class="val-display" id="vl-speed">2x</span></div>
+    <div class="ctrl-row"><input type="range" id="sl-speed" min="1" max="120" value="20"><span class="val-display" id="vl-speed">2.0x</span></div>
   </div>
   <div class="ctrl-group">
     <div class="ctrl-label">Max olioita</div>
@@ -76,6 +103,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
     <div class="ctrl-row">
       <input type="range" id="sl-acid" min="0" max="140" value="70" style="accent-color:#4af">
       <span class="val-display" id="vl-acid" style="color:#4af">7.0</span>
+    </div>
+  </div>
+  <div class="ctrl-group">
+    <div class="ctrl-label" style="color:#ff88aa">Ympariston lampotila (°C)</div>
+    <div class="ctrl-row">
+      <input type="range" id="sl-temp" min="-20" max="100" value="24" style="accent-color:#f8a">
+      <span class="val-display" id="vl-temp" style="color:#f8a">24.0°C</span>
     </div>
   </div>
   <div class="ctrl-group">
@@ -96,7 +130,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
   <div class="divider"></div>
   <div id="dna-viewer">
     <div class="ctrl-label">DNA-nakyma</div>
-    <div id="dna-placeholder">Klikkaa oliota<br>nahdaksesi sen<br>DNA-koodin...<br><br>Energia kuluu ajan myota<br>Hyokkays kuluttaa energiaa<br>Siemenet palauttavat energiaa</div>
+    <div id="dna-placeholder">
+      Klikkaa oliota<br>nahdaksesi sen<br>DNA-koodin...<br><br>
+      <span style="color:var(--accent2); font-weight:bold;">ELINKAARI & ENERGIA:</span><br>
+      • Energia kuluu ajan myota<br>
+      • Hyokkays kuluttaa energiaa<br>
+      • Vihollisen siemenet ja vihreat ravinteet palauttavat energiaa<br><br>
+      <span style="color:var(--accent); font-weight:bold;">OLIOIDEN LISAANTYMINEN:</span><br>
+      • <strong style="color:#fff">Ajoitus:</strong> Kun olion energia ylittaa 35 %, se vapauttaa siemenia ympariinsa geeniensa maaraaman syklin mukaisesti.<br>
+      • <strong style="color:#fff">Yhteensopivuus:</strong> Kun toinen olio kohtaa siemenen, se vertaa siemenen DNA-koodia omaansa. Jos koodit ovat yli 72 % samankaltaisia, tapahtuu hedelmoitys.<br>
+      • <strong style="color:#fff">Mutaatio:</strong> Jalkelainen syntyy vanhempansa viereen ja saa pienen, liukusaatimen maaraaman mutaation DNA-koodiinsa.<br>
+      • <strong style="color:#fff">Ravinto:</strong> Jos siemen on vieras (alle 40 % samanlainen), olio syo sen lisattakseen omaa energiaansa lisääntymisen sijaan.
+    </div>
     <div id="dna-content"></div>
   </div>
 </div>
@@ -105,6 +150,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
   <div class="corner bl"></div><div class="corner br"></div>
   <canvas id="game-canvas"></canvas>
   <div id="gen-counter">GEN 0</div>
+</div>
+
+<!-- TYYLIKÄS TYHJENNYKSEN VARMISTUSIKKUNA -->
+<div id="modal-confirm" style="display:none; position:fixed; inset:0; background:rgba(5,8,16,0.85); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(4px); opacity:0; transition:opacity 0.2s ease; pointer-events:none;">
+  <div style="background:var(--panel); border:1px solid var(--accent2); box-shadow:0 0 20px rgba(255,107,53,0.25); padding:20px; width:300px; border-radius:4px; text-align:center; font-family:'Orbitron', monospace; display:flex; flex-direction:column; gap:15px;">
+    <div style="color:var(--accent2); font-size:12px; letter-spacing:2px; font-weight:700;">VAROITUS</div>
+    <div style="color:var(--text); font-size:11px; font-family:'Share Tech Mono', monospace; line-height:1.5; letter-spacing:1px;">Haluatko varmasti tyhjentää ympäristön kaikista olioista?</div>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:5px;">
+      <button class="btn danger" id="btn-confirm-yes" style="flex:1;">Kyllä</button>
+      <button class="btn" id="btn-confirm-no" style="flex:1; border-color:var(--dim); color:var(--dim);">Peruuta</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -139,15 +196,9 @@ window.addEventListener('resize', resize);
 // ============================================================
 // DNA CONSTANTS
 // ============================================================
-// DNA layout indices:
-//   26: acid tolerance center (0-8 → pH 0-14, center of safe range)
-//   27: acid tolerance width  (0-8 → ±0.5 to ±4.5 pH units)
-//   28: nutrient absorption   (0-8 → 0=none, 8=very efficient)
-//   29: reserved
-
-const BASE_LEN = 30;
+const BASE_LEN = 39; // Laajennettu tukemaan lämpötilaparametreja (indices 36, 37, 38)
 const EXT_BLOCK = 10;
-const MAX_EXT = 4;
+const MAX_EXT = 5;
 
 function primeDNA(){
   const d = new Array(BASE_LEN).fill(0);
@@ -174,7 +225,16 @@ function primeDNA(){
   d[26]=4;                 // acid center → pH 7 (neutral)
   d[27]=3;                 // acid width → ±2.5
   d[28]=3;                 // nutrient absorption: medium
-  d[29]=0;                 // reserved
+  d[29]=4;                 // Aggressiivisuus (0-8)
+  d[30]=3;                 // Suojelevaisuus (0-8)
+  d[31]=3;                 // Happamuusmutaation muotoilu (0-8)
+  d[32]=2;                 // Neonhohdon voimakkuus (0-8)
+  d[33]=0;                 // Pyrstö (0 = ei ole, 1-4 = evä, 5-8 = piikki)
+  d[34]=0;                 // Tuntosarvet (0 = ei ole, 1-8 = pituus)
+  d[35]=0;                 // Piikkisuoja (0 = ei ole, 1-8 = piikkien pituus)
+  d[36]=3;                 // Lämpötilakeskus → 27.5 °C (kaava: -10 + g*12.5)
+  d[37]=4;                 // Lämpötila-toleranssileveys → ±25.0 °C (kaava: 5 + g*5)
+  d[38]=2;                 // Lämpötilan mukainen ulkonäkösopeutuma
   return d;
 }
 
@@ -191,7 +251,6 @@ function mutateDNA(dna, strength){
     const delta = Math.ceil(Math.random()*(strength/10+1));
     result[idx] = Math.max(0, Math.min(8, result[idx]+(Math.random()<.5?delta:-delta)));
   }
-  // Occasionally grow DNA by one extra block
   const extNow = Math.floor((result.length - BASE_LEN) / EXT_BLOCK);
   if(strength > 20 && extNow < MAX_EXT && Math.random() < strength/700){
     for(let i=0;i<EXT_BLOCK;i++) result.push(Math.floor(Math.random()*9));
@@ -222,6 +281,7 @@ function getTraits(dna){
   for(let e=0;e<extCount;e++){
     const o = BASE_LEN + e*EXT_BLOCK;
     const shv = g(o+3);
+    const subAngleVal = g(o+9);
     extParts.push({
       r:rgb(o), gv:rgb(o+1), b:rgb(o+2),
       shape: shv<3?'round':(shv<6?'spike':'fin'),
@@ -230,7 +290,10 @@ function getTraits(dna){
       subLimbs: g(o+6)%3,
       subLen: 3+g(o+7)*2,
       subWidth: 0.5+g(o+8)*0.4,
-      subAngle: (g(o+9)/8)*Math.PI,
+      subAngle: (subAngleVal/8)*Math.PI,
+      // Sisäkkäiset lisäosat ohjataan 9. geenin avulla
+      hasChild: subAngleVal >= 4,
+      childShape: (subAngleVal % 3 === 0) ? 'round' : ((subAngleVal % 3 === 1) ? 'spike' : 'fin')
     });
   }
   const acv = g(16);
@@ -258,11 +321,20 @@ function getTraits(dna){
     pattern: patv<3?'plain':(patv<6?'spots':'stripes'),
     energyMax: 80+g(24)*20,
     segShape: shv2<3?'circle':(shv2<6?'ellipse':'diamond'),
-    // Acid tolerance: center pH and half-width
-    acidCenter: g(26)*14/8,          // 0–14
-    acidWidth:  0.5 + g(27)*0.5,     // 0.5–4.5
-    // Nutrient absorption efficiency 0–8
+    acidCenter: g(26)*14/8,
+    acidWidth:  0.5 + g(27)*0.5,
     nutrientAbsorb: g(28),
+    aggressiveness: g(29),
+    protectiveness: g(30),
+    acidVis: g(31),
+    neonGlow: g(32),
+    tailType: g(33),
+    antennae: g(34),
+    spikeShield: g(35),
+    // Lämpötilan sopeutumisen uudet ominaisuudet
+    tempCenter: -10 + g(36)*12.5,  // -10 °C ... 90 °C
+    tempWidth: 5 + g(37)*5,       // ±5 °C ... ±45 °C
+    tempVis: g(38),
     extParts,
   };
 }
@@ -270,8 +342,9 @@ function getTraits(dna){
 // ============================================================
 // ENVIRONMENT
 // ============================================================
-let envAcid = 7.0;       // pH 0–14
-let nutrientDensity = 30; // 0–100
+let envAcid = 7.0;
+let envTemp = 24.0;
+let nutrientDensity = 30;
 let nutrients = [];
 const MAX_NUTRIENTS = 120;
 
@@ -290,7 +363,6 @@ class Nutrient {
     this.r=2+Math.random()*2;
     this.alive=true;
     this.pulse=Math.random()*Math.PI*2;
-    // Color shifts toward yellow-green
     const g=Math.floor(180+Math.random()*60);
     const rb=Math.floor(40+Math.random()*60);
     this.color=`rgb(${rb},${g},${rb})`;
@@ -301,10 +373,13 @@ class Nutrient {
     ctx.save();
     ctx.globalAlpha=0.7;
     ctx.fillStyle=this.color;
-    ctx.shadowColor=this.color;
-    ctx.shadowBlur=4;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,pr*2.2,0,Math.PI*2);
+    ctx.globalAlpha=0.15;
+    ctx.fill();
     ctx.beginPath();
     ctx.arc(this.x,this.y,pr,0,Math.PI*2);
+    ctx.globalAlpha=0.85;
     ctx.fill();
     ctx.restore();
   }
@@ -376,15 +451,21 @@ class Creature {
     this.energy = this.energyMax*0.6;
     this.alive = true;
     this.selected = false;
-    this.hitFlash = 0;
     this.attackCD = 0;
     this.breedTimer = Math.floor(Math.random()*this.t.breedRate);
     this.dying = false;
     this.deathFrame = 0;
+    this.underAttackBy = null;
+    this.underAttackTimer = 0;
+    // Syntyneet oliot aloittavat pieninä ja kasvavat syömällä
+    this.growth = 0.35;
+  }
+
+  getActiveRadius() {
+    return this.t.bodyR * this.growth;
   }
 
   update(creatures, seeds){
-    // ── DEATH ANIMATION ──
     if(this.dying){
       this.deathFrame++;
       if(this.deathFrame === 1) splatter(this.x, this.y, this.t.bodyColor, 22);
@@ -393,44 +474,70 @@ class Creature {
     }
 
     this.age++;
-    if(this.hitFlash > 0) this.hitFlash -= simSpeed;
     if(this.attackCD > 0) this.attackCD -= simSpeed;
+    if(this.underAttackTimer > 0) this.underAttackTimer -= simSpeed;
 
-    // Passive energy drain
     this.energy -= 0.05 * simSpeed;
 
     // ── ACID DAMAGE ──
-    // How far is the environment pH from the creature's tolerance center?
     const acidDist = Math.abs(envAcid - this.t.acidCenter);
     const acidTol  = this.t.acidWidth;
     if(acidDist > acidTol){
-      // Damage scales with how far outside tolerance
       const dmg = (acidDist - acidTol) * 0.08 * simSpeed;
       this.energy -= dmg;
-      // Red-orange hit flash to distinguish from combat
-      if(Math.random() < 0.05) this.hitFlash = 8;
+    }
+
+    // ── TEMPERATURE DAMAGE ──
+    const tempDist = Math.abs(envTemp - this.t.tempCenter);
+    const tempTol  = this.t.tempWidth;
+    if(tempDist > tempTol){
+      const dmg = (tempDist - tempTol) * 0.08 * simSpeed;
+      this.energy -= dmg;
     }
 
     if(this.energy <= 0){ this.energy=0; this.dying=true; return; }
 
-    // ── FIND NEAREST ENEMY ──
-    let enemy=null, enemyD=Infinity;
+    // ── ETSITÄÄN KOHDETTA (TAISTELU / SUOJELU) ──
+    let enemy = null, enemyD = Infinity;
+    let defenderTarget = null;
+
+    if (this.t.protectiveness > 2) {
+      for (const ally of creatures) {
+        if (ally === this || ally.dying) continue;
+        const sim = dnaSim(this.dna, ally.dna);
+        if (sim > 0.72 && ally.underAttackTimer > 0) {
+          const attacker = creatures.find(c => c.id === ally.underAttackBy && !c.dying);
+          if (attacker) {
+            const distToAttacker = Math.hypot(this.x - attacker.x, this.y - attacker.y);
+            if (distToAttacker < 250) {
+              defenderTarget = attacker;
+              break; 
+            }
+          }
+        }
+      }
+    }
+
     for(const o of creatures){
       if(o===this || o.dying) continue;
       const d = Math.hypot(this.x-o.x, this.y-o.y);
       if(d < 220){
         const sim = dnaSim(this.dna, o.dna);
-        if(sim < 0.45 && d < enemyD){ enemyD=d; enemy=o; }
+        const aggThreshold = 0.35 + (this.t.aggressiveness * 0.04);
+        if(sim < aggThreshold && d < enemyD){ enemyD=d; enemy=o; }
       }
     }
+
+    const targetObj = defenderTarget || enemy;
+    const targetD = defenderTarget ? Math.hypot(this.x - defenderTarget.x, this.y - defenderTarget.y) : enemyD;
 
     // ── MOVEMENT ──
     if(this.t.moves){
       const spd = this.t.speed * simSpeed;
-      if(enemy && enemyD < 200){
-        const dx=enemy.x-this.x, dy=enemy.y-this.y;
+      if(targetObj && targetD < 200){
+        const dx=targetObj.x-this.x, dy=targetObj.y-this.y;
         const dn=Math.hypot(dx,dy)||1;
-        const dir = (this.t.moveStyle==='flee') ? -1 : 1;
+        const dir = (this.t.moveStyle==='flee' && !defenderTarget) ? -1 : 1;
         this.vx += (dx/dn)*0.55*simSpeed*dir;
         this.vy += (dy/dn)*0.55*simSpeed*dir;
       } else {
@@ -456,8 +563,7 @@ class Creature {
       this.angle += 0.009;
     }
 
-    // Bounce walls
-    const r = this.t.bodyR;
+    const r = this.getActiveRadius();
     if(this.x<r){this.x=r;this.vx=Math.abs(this.vx);}
     if(this.x>canvas.width-r){this.x=canvas.width-r;this.vx=-Math.abs(this.vx);}
     if(this.y<r){this.y=r;this.vy=Math.abs(this.vy);}
@@ -468,15 +574,21 @@ class Creature {
       for(const o of creatures){
         if(o===this || o.dying) continue;
         const d = Math.hypot(this.x-o.x, this.y-o.y);
-        if(d < this.t.bodyR + o.t.bodyR + 2){
+        if(d < this.getActiveRadius() + o.getActiveRadius() + 2){
           const sim = dnaSim(this.dna, o.dna);
-          if(sim < 0.45){
+          const isDefenderTarget = defenderTarget && o === defenderTarget;
+          const aggThreshold = 0.35 + (this.t.aggressiveness * 0.04);
+          
+          if(sim < aggThreshold || isDefenderTarget){
             const dmg = (1+this.t.attack)*5 + Math.random()*3;
             o.energy -= dmg;
-            o.hitFlash = 18;
-            // attacker gains energy
+            o.underAttackBy = this.id;
+            o.underAttackTimer = 180;
+
             this.energy = Math.min(this.energyMax, this.energy + dmg*0.35);
-            // knockback target
+            // Kasvu energian imemisestä taistelussa
+            this.growth = Math.min(1.0, this.growth + 0.03);
+
             const dx=o.x-this.x, dy=o.y-this.y;
             const dn=Math.hypot(dx,dy)||1;
             o.vx += (dx/dn)*2.8;
@@ -485,7 +597,7 @@ class Creature {
             battles++;
             if(o.energy <= 0){
               o.dying = true;
-              this.energy = Math.min(this.energyMax, this.energy+35); // kill bonus
+              this.energy = Math.min(this.energyMax, this.energy+35);
             }
             break;
           }
@@ -507,11 +619,10 @@ class Creature {
     for(const s of seeds){
       if(!s.alive || s.parentId===this.id) continue;
       const d = Math.hypot(this.x-s.x, this.y-s.y);
-      if(d < this.t.bodyR + 5){
+      if(d < this.getActiveRadius() + 5){
         const sim = dnaSim(this.dna, s.dna);
         s.alive = false;
         if(sim > 0.72 && creatures.length < maxCreatures){
-          // Reproduce
           this.energy = Math.min(this.energyMax, this.energy+10);
           const childDNA = mutateDNA(this.dna, mutStrength);
           const cg = Math.max(this.gen, s.parentGen)+1;
@@ -523,8 +634,9 @@ class Creature {
             Math.max(20, Math.min(canvas.height-20, ny)),
             childDNA, cg));
         } else if(sim < 0.4){
-          // Eat enemy seed
           this.energy = Math.min(this.energyMax, this.energy+6);
+          // Kasvu vihollisen siemenen syömisestä
+          this.growth = Math.min(1.0, this.growth + 0.05);
         }
       }
     }
@@ -534,12 +646,13 @@ class Creature {
         const n=nutrients[i];
         if(!n.alive) continue;
         const d=Math.hypot(this.x-n.x, this.y-n.y);
-        if(d < this.t.bodyR + n.r + 2){
+        if(d < this.getActiveRadius() + n.r + 2){
           n.alive=false;
           nutrients.splice(i,1);
-          // Energy gain scales with absorption gene
           const gain = 4 + this.t.nutrientAbsorb * 2.5;
           this.energy = Math.min(this.energyMax, this.energy + gain);
+          // Kasvu ravinteiden syömisestä
+          this.growth = Math.min(1.0, this.growth + 0.07);
           break;
         }
       }
@@ -554,7 +667,7 @@ class Creature {
       ctx.globalAlpha = alpha;
       ctx.translate(this.x, this.y);
       ctx.rotate(this.deathFrame*0.25);
-      const sc = 1+this.deathFrame*0.07;
+      const sc = (1+this.deathFrame*0.07) * this.growth;
       ctx.scale(sc, sc);
       this._drawBody(t, true);
       ctx.restore();
@@ -565,12 +678,13 @@ class Creature {
     ctx.save();
     ctx.translate(this.x, this.y);
     ctx.rotate(this.angle);
+    ctx.scale(this.growth, this.growth); // Skaalataan olion piirto kasvun mukaan
     this._drawBody(t, false);
     ctx.restore();
 
     // Energy bar
-    const bw = t.bodyR*2, bh = 3;
-    const bx = this.x-t.bodyR, by = this.y-t.bodyR-9;
+    const bw = this.getActiveRadius()*2, bh = 3;
+    const bx = this.x-this.getActiveRadius(), by = this.y-this.getActiveRadius()-9;
     const ratio = Math.max(0, this.energy/this.energyMax);
     ctx.fillStyle = 'rgba(0,0,0,0.5)';
     ctx.fillRect(bx, by, bw, bh);
@@ -584,15 +698,42 @@ class Creature {
       ctx.shadowColor='#00ffaa';
       ctx.shadowBlur=10;
       ctx.beginPath();
-      ctx.arc(this.x, this.y, t.bodyR+7+Math.sin(Date.now()*0.004)*2, 0, Math.PI*2);
+      ctx.arc(this.x, this.y, this.getActiveRadius()+7+Math.sin(Date.now()*0.004)*2, 0, Math.PI*2);
       ctx.stroke();
       ctx.shadowBlur=0;
     }
   }
 
-  _drawBody(t, isDying){
+  _drawBody(t, isDying, targetCtx){
+    const cCtx = targetCtx || ctx;
     const r = t.bodyR;
-    const hit = this.hitFlash>0 || isDying;
+    const hit = isDying;
+
+    // ── HAPPAMUUS- JA LÄMPÖTILA-AURA OPTIMOINTI ──
+    if (t.neonGlow > 0 && !hit) {
+      cCtx.save();
+      let glowColor = t.eyeColor;
+      if (t.tempCenter <= 15) {
+        glowColor = 'rgba(150,225,255,0.22)'; // Jään sinertävä aura kylmille
+      } else if (t.tempCenter >= 55) {
+        glowColor = 'rgba(255,70,0,0.22)';   // Tulenpunainen aura kuumille
+      } else if (t.acidCenter < 5.0) {
+        glowColor = 'rgba(57,255,20,0.18)'; 
+      } else if (t.acidCenter > 9.0) {
+        glowColor = 'rgba(0,240,255,0.18)'; 
+      } else {
+        glowColor = t.eyeColor.replace('rgb', 'rgba').replace(')', ',0.18)');
+      }
+      const glowR = r * (1.3 + t.neonGlow * 0.2);
+      const grad = cCtx.createRadialGradient(0, 0, r * 0.3, 0, 0, glowR);
+      grad.addColorStop(0, glowColor);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      cCtx.fillStyle = grad;
+      cCtx.beginPath();
+      cCtx.arc(0, 0, glowR, 0, Math.PI * 2);
+      cCtx.fill();
+      cCtx.restore();
+    }
 
     // ── Extended body parts ──
     for(let e=0;e<t.extParts.length;e++){
@@ -601,53 +742,77 @@ class Creature {
       const ex = Math.cos(ea)*r*0.72;
       const ey = Math.sin(ea)*r*0.72;
       const ecol = hit ? 'rgba(255,90,90,0.9)' : `rgb(${ep.r},${ep.gv},${ep.b})`;
-      ctx.save();
-      ctx.translate(ex, ey);
-      ctx.rotate(ea);
-      ctx.fillStyle = ecol;
+      cCtx.save();
+      cCtx.translate(ex, ey);
+      cCtx.rotate(ea);
+      cCtx.fillStyle = ecol;
       if(ep.shape==='round'){
-        ctx.beginPath();
-        ctx.arc(0, 0, ep.size, 0, Math.PI*2);
-        ctx.fill();
+        cCtx.beginPath();
+        cCtx.arc(0, 0, ep.size, 0, Math.PI*2);
+        cCtx.fill();
       } else if(ep.shape==='spike'){
-        ctx.beginPath();
-        ctx.moveTo(0,-ep.size);
-        ctx.lineTo(ep.size*0.45, ep.size*0.55);
-        ctx.lineTo(-ep.size*0.45, ep.size*0.55);
-        ctx.closePath();
-        ctx.fill();
+        cCtx.beginPath();
+        cCtx.moveTo(0,-ep.size);
+        cCtx.lineTo(ep.size*0.45, ep.size*0.55);
+        cCtx.lineTo(-ep.size*0.45, ep.size*0.55);
+        cCtx.closePath();
+        cCtx.fill();
       } else {
-        ctx.beginPath();
-        ctx.ellipse(0, 0, ep.size, ep.size*0.38, 0, 0, Math.PI*2);
-        ctx.fill();
+        cCtx.beginPath();
+        cCtx.ellipse(0, 0, ep.size, ep.size*0.38, 0, 0, Math.PI*2);
+        cCtx.fill();
       }
       if(ep.subLimbs>0){
-        ctx.strokeStyle = ecol;
-        ctx.lineWidth = ep.subWidth;
-        ctx.lineCap = 'round';
+        cCtx.strokeStyle = ecol;
+        cCtx.lineWidth = ep.subWidth;
+        cCtx.lineCap = 'round';
         for(let sl=0;sl<ep.subLimbs;sl++){
           const sa = ep.subAngle+(sl/ep.subLimbs)*Math.PI;
-          ctx.beginPath();
-          ctx.moveTo(0,0);
-          ctx.lineTo(Math.cos(sa)*ep.subLen, Math.sin(sa)*ep.subLen);
-          ctx.stroke();
+          cCtx.beginPath();
+          cCtx.moveTo(0,0);
+          cCtx.lineTo(Math.cos(sa)*ep.subLen, Math.sin(sa)*ep.subLen);
+          cCtx.stroke();
         }
       }
-      ctx.restore();
+
+      // ── SISÄKKÄISET LISÄOSAT (Lapsi-lisäosat raajojen päässä) ──
+      if (ep.hasChild) {
+        cCtx.save();
+        cCtx.fillStyle = t.eyeColor; // Kontrastiväri silmästä
+        const firstAngle = ep.subAngle;
+        const cx = Math.cos(firstAngle) * ep.subLen;
+        const cy = Math.sin(firstAngle) * ep.subLen;
+        cCtx.translate(cx, cy);
+        cCtx.beginPath();
+        if (ep.childShape === 'round') {
+          cCtx.arc(0, 0, ep.size * 0.42, 0, Math.PI * 2);
+        } else if (ep.childShape === 'spike') {
+          cCtx.moveTo(0, -ep.size * 0.42);
+          cCtx.lineTo(ep.size * 0.2, ep.size * 0.25);
+          cCtx.lineTo(-ep.size * 0.2, ep.size * 0.25);
+          cCtx.closePath();
+        } else {
+          cCtx.ellipse(0, 0, ep.size * 0.42, ep.size * 0.16, 0, 0, Math.PI * 2);
+        }
+        cCtx.fill();
+        cCtx.restore();
+      }
+
+      cCtx.restore();
     }
 
     // ── Limbs ──
     const totalLimbs = t.segments*t.limbsPerSeg;
-    ctx.strokeStyle = hit ? 'rgba(255,100,100,0.9)' : t.limbColor;
-    ctx.lineWidth = t.limbW;
-    ctx.lineCap = 'round';
+    cCtx.strokeStyle = hit ? 'rgba(255,100,100,0.9)' : t.limbColor;
+    cCtx.lineWidth = t.limbW;
+    cCtx.lineCap = 'round';
     for(let i=0;i<totalLimbs;i++){
       const base = (i/totalLimbs)*Math.PI*2;
       const wob = base + Math.sin(this.age*0.09+i*0.7)*0.35;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(wob)*r*0.62, Math.sin(wob)*r*0.62);
-      ctx.lineTo(Math.cos(wob)*(r*0.62+t.limbLen), Math.sin(wob)*(r*0.62+t.limbLen));
-      ctx.stroke();
+      cCtx.beginPath();
+      cCtx.moveTo(Math.cos(wob)*r*0.62, Math.sin(wob)*r*0.62);
+      cCtx.lineTo(Math.cos(wob)*(r*0.62+t.limbLen), Math.sin(wob)*(r*0.62+t.limbLen));
+      cCtx.stroke();
     }
 
     // ── Body segments ──
@@ -655,72 +820,188 @@ class Creature {
     for(let s=0;s<t.segments;s++){
       const ox = (s-(t.segments-1)/2)*sp;
       const sr = (s===0)?r:t.segR;
-      ctx.save();
-      ctx.translate(ox, 0);
-      ctx.fillStyle = hit ? 'rgba(255,55,55,0.92)' : t.bodyColor;
+      cCtx.save();
+      cCtx.translate(ox, 0);
+      cCtx.fillStyle = hit ? 'rgba(255,55,55,0.92)' : t.bodyColor;
+      
       if(t.segShape==='circle'){
-        ctx.beginPath();
-        ctx.arc(0,0,sr,0,Math.PI*2);
-        ctx.fill();
+        cCtx.beginPath();
+        cCtx.arc(0,0,sr,0,Math.PI*2);
+        cCtx.fill();
       } else if(t.segShape==='ellipse'){
-        ctx.beginPath();
-        ctx.ellipse(0,0,sr,sr*0.7,0,0,Math.PI*2);
-        ctx.fill();
+        cCtx.beginPath();
+        cCtx.ellipse(0,0,sr,sr*0.7,0,0,Math.PI*2);
+        cCtx.fill();
       } else {
-        ctx.beginPath();
-        ctx.moveTo(0,-sr); ctx.lineTo(sr*0.65,0);
-        ctx.lineTo(0,sr); ctx.lineTo(-sr*0.65,0);
-        ctx.closePath();
-        ctx.fill();
+        cCtx.beginPath();
+        cCtx.moveTo(0,-sr); cCtx.lineTo(sr*0.65,0);
+        cCtx.lineTo(0,sr); cCtx.lineTo(-sr*0.65,0);
+        cCtx.closePath();
+        cCtx.fill();
       }
-      ctx.strokeStyle='rgba(255,255,255,0.11)';
-      ctx.lineWidth=1;
-      ctx.stroke();
+      cCtx.strokeStyle='rgba(255,255,255,0.11)';
+      cCtx.lineWidth=1;
+      cCtx.stroke();
+
+      // Piikkisuojat segmentin ympärille (geeni 35)
+      if (t.spikeShield > 0) {
+        cCtx.fillStyle = t.limbColor;
+        for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
+          cCtx.save();
+          cCtx.rotate(a + this.age * 0.01);
+          cCtx.beginPath();
+          cCtx.moveTo(sr, -1.5);
+          cCtx.lineTo(sr + t.spikeShield * 1.1, 0);
+          cCtx.lineTo(sr, 1.5);
+          cCtx.closePath();
+          cCtx.fill();
+          cCtx.restore();
+        }
+      }
 
       // Pattern
       if(!hit){
         if(t.pattern==='spots'){
-          ctx.fillStyle='rgba(0,0,0,0.17)';
+          cCtx.fillStyle='rgba(0,0,0,0.17)';
           for(let p=0;p<3;p++){
-            ctx.beginPath();
-            ctx.arc(Math.sin(p*2.1)*sr*0.38, Math.cos(p*1.7)*sr*0.34, sr*0.13, 0, Math.PI*2);
-            ctx.fill();
+            cCtx.beginPath();
+            cCtx.arc(Math.sin(p*2.1)*sr*0.38, Math.cos(p*1.7)*sr*0.34, sr*0.13, 0, Math.PI*2);
+            cCtx.fill();
           }
         } else if(t.pattern==='stripes'){
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(0,0,sr,0,Math.PI*2);
-          ctx.clip();
-          ctx.strokeStyle='rgba(0,0,0,0.17)';
-          ctx.lineWidth=sr*0.27;
+          cCtx.save();
+          cCtx.beginPath();
+          cCtx.arc(0,0,sr,0,Math.PI*2);
+          cCtx.clip();
+          cCtx.strokeStyle='rgba(0,0,0,0.17)';
+          cCtx.lineWidth=sr*0.27;
           for(let l=-2;l<=2;l++){
-            ctx.beginPath(); ctx.moveTo(-sr,l*sr*0.37); ctx.lineTo(sr,l*sr*0.37); ctx.stroke();
+            cCtx.beginPath(); cCtx.moveTo(-sr,l*sr*0.37); cCtx.lineTo(sr,l*sr*0.37); cCtx.stroke();
           }
-          ctx.restore();
+          cCtx.restore();
         }
       }
 
-      // Eye
+      // Happamuuden visualisointikuplat 
+      if (t.acidVis > 0) {
+        cCtx.save();
+        cCtx.strokeStyle = 'rgba(255,255,255,0.18)';
+        cCtx.lineWidth = 0.5;
+        if (t.acidCenter < 6.0) {
+          cCtx.fillStyle = 'rgba(0,255,100,0.15)';
+          for (let ku=0; ku < t.acidVis/2; ku++) {
+            cCtx.beginPath();
+            cCtx.arc(Math.sin(ku)*sr*0.3, Math.cos(ku)*sr*0.3, 1.5 + ku*0.5, 0, Math.PI*2);
+            cCtx.fill();
+            cCtx.stroke();
+          }
+        } else if (t.acidCenter > 8.0) {
+          cCtx.fillStyle = 'rgba(0,180,255,0.15)';
+          for (let ku=0; ku < t.acidVis/2; ku++) {
+            cCtx.beginPath();
+            cCtx.rect(Math.sin(ku)*sr*0.3 - 2, Math.cos(ku)*sr*0.3 - 2, 3, 3);
+            cCtx.fill();
+            cCtx.stroke();
+          }
+        }
+        cCtx.restore();
+      }
+
+      // ── KYLMÄN JA KUUMAN SIEDON ULKONÄKÖOMINAISUUDET ──
+      if (t.tempCenter <= 15) {
+        // Jääkristallit segmentin päällä (kylmänsieto)
+        cCtx.save();
+        cCtx.fillStyle = 'rgba(180,240,255,0.75)';
+        cCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+        cCtx.lineWidth = 0.5;
+        cCtx.beginPath();
+        cCtx.moveTo(-sr * 0.3, -sr);
+        cCtx.lineTo(0, -sr * 1.45);
+        cCtx.lineTo(sr * 0.3, -sr);
+        cCtx.closePath();
+        cCtx.fill();
+        cCtx.stroke();
+        cCtx.restore();
+      } else if (t.tempCenter >= 55) {
+        // Laavaydin segmentin keskellä (kuumansieto)
+        cCtx.save();
+        cCtx.fillStyle = 'rgba(255,75,0,0.8)';
+        cCtx.beginPath();
+        cCtx.arc(0, 0, sr * 0.42, 0, Math.PI * 2);
+        cCtx.fill();
+        // Erittäin kuuma hehkupiste
+        cCtx.fillStyle = 'rgba(255,190,0,0.92)';
+        cCtx.beginPath();
+        cCtx.arc(sr * 0.15, -sr * 0.15, sr * 0.14, 0, Math.PI * 2);
+        cCtx.fill();
+        cCtx.restore();
+      }
+
+      // Eye & Antennae (on head segment)
       if(s===0){
         const er=t.eyeSize;
-        ctx.fillStyle='#eef';
-        ctx.beginPath(); ctx.arc(sr*0.37,-sr*0.21,er,0,Math.PI*2); ctx.fill();
-        ctx.fillStyle = hit?'#f44':'#111';
-        ctx.beginPath(); ctx.arc(sr*0.41,-sr*0.21,er*0.52,0,Math.PI*2); ctx.fill();
-        ctx.fillStyle='rgba(255,255,255,0.55)';
-        ctx.beginPath(); ctx.arc(sr*0.44,-sr*0.27,er*0.2,0,Math.PI*2); ctx.fill();
+        cCtx.fillStyle='#eef';
+        cCtx.beginPath(); cCtx.arc(sr*0.37,-sr*0.21,er,0,Math.PI*2); cCtx.fill();
+        cCtx.fillStyle = hit?'#f44':'#111';
+        cCtx.beginPath(); cCtx.arc(sr*0.41,-sr*0.21,er*0.52,0,Math.PI*2); cCtx.fill();
+        cCtx.fillStyle='rgba(255,255,255,0.55)';
+        cCtx.beginPath(); cCtx.arc(sr*0.44,-sr*0.27,er*0.2,0,Math.PI*2); cCtx.fill();
+
+        if (t.antennae > 0) {
+          cCtx.save();
+          cCtx.strokeStyle = t.limbColor;
+          cCtx.lineWidth = 0.8;
+          cCtx.beginPath();
+          cCtx.arc(-2, -sr*0.5, t.antennae * 1.3, Math.PI, Math.PI * 1.5);
+          cCtx.stroke();
+          cCtx.beginPath();
+          cCtx.arc(-2, sr*0.5, t.antennae * 1.3, Math.PI, Math.PI * 0.5, true);
+          cCtx.stroke();
+          cCtx.restore();
+        }
       }
-      ctx.restore();
+
+      // Pyrstö viimeisessä segmentissä
+      if (s === t.segments - 1 && t.tailType > 0) {
+        cCtx.save();
+        cCtx.translate(-sr, 0);
+        cCtx.fillStyle = t.limbColor;
+        if (t.tailType < 5) {
+          cCtx.beginPath();
+          cCtx.moveTo(0, 0);
+          cCtx.lineTo(-6 - t.tailType*1.5, -5 - t.tailType*0.8);
+          cCtx.lineTo(-3 - t.tailType*0.5, 0);
+          cCtx.lineTo(-6 - t.tailType*1.5, 5 + t.tailType*0.8);
+          cCtx.closePath();
+          cCtx.fill();
+        } else {
+          cCtx.strokeStyle = t.limbColor;
+          cCtx.lineWidth = 1.2;
+          cCtx.beginPath();
+          cCtx.moveTo(0, 0);
+          cCtx.lineTo(-8 - t.tailType*1.5, 0);
+          cCtx.stroke();
+          
+          cCtx.fillStyle = t.eyeColor;
+          cCtx.beginPath();
+          cCtx.arc(-8 - t.tailType*1.5, 0, 2, 0, Math.PI*2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      }
+
+      cCtx.restore();
     }
 
-    // Attack indicator
-    if(this.attackCD > 10){
-      ctx.strokeStyle='rgba(255,70,50,0.55)';
-      ctx.lineWidth=2;
-      ctx.beginPath();
-      ctx.arc(0,0,r+3,-0.5,0.5);
-      ctx.stroke();
+    if(this.attackCD > 10 && !targetCtx){
+      cCtx.strokeStyle='rgba(255,70,50,0.55)';
+      cCtx.lineWidth=2;
+      cCtx.beginPath();
+      cCtx.arc(0,0,r+3,-0.5,0.5);
+      cCtx.stroke();
     }
+
+    cCtx.shadowBlur = 0;
   }
 }
 
@@ -740,7 +1021,7 @@ class Seed {
     this.alive = true;
     this.life = 280+Math.random()*160;
     this.a = Math.random()*Math.PI*2;
-    this.r = 2.5+(parent.t.bodyR*0.06);
+    this.r = 2.5+(parent.getActiveRadius()*0.06);
   }
   update(){
     this.x+=this.vx; this.y+=this.vy;
@@ -772,7 +1053,9 @@ class Seed {
 // ============================================================
 let creatures=[], seeds=[];
 let selectedCreature=null;
-let simSpeed=2, mutStrength=15, maxCreatures=20;
+let simSpeed=2.0;
+let simAccumulator=0.0; // Aikasäästeliäs akkumulaattori murtonopeuksille (esim. 0.1x)
+let mutStrength=15, maxCreatures=20;
 
 function spawnPrime(){
   creatures.push(new Creature(
@@ -788,22 +1071,13 @@ for(let i=0;i<5;i++) spawnPrime();
 function loop(){
   requestAnimationFrame(loop);
 
-  // Background with acid tint
-  // pH < 7 = acidic (green tint), pH > 7 = alkaline (blue tint)
-  const acidRatio = envAcid / 14; // 0=acid, 1=base
+  const acidRatio = envAcid / 14;
   const tintR = Math.round((1-acidRatio)*18);
   const tintG = Math.round(8 + (1-Math.abs(acidRatio-0.5)*2)*10);
   const tintB = Math.round(acidRatio*18);
   ctx.fillStyle=`rgba(${5+tintR},${8+tintG},${16+tintB},0.2)`;
   ctx.fillRect(0,0,canvas.width,canvas.height);
 
-  // Grid
-  ctx.fillStyle='rgba(18,32,58,0.22)';
-  for(let x=0;x<canvas.width;x+=40)
-    for(let y=0;y<canvas.height;y+=40)
-      ctx.fillRect(x,y,1,1);
-
-  // pH indicator bar at top of canvas
   const barH=4;
   const phGrad=ctx.createLinearGradient(0,0,canvas.width,0);
   phGrad.addColorStop(0,'rgba(255,80,80,0.5)');
@@ -811,12 +1085,14 @@ function loop(){
   phGrad.addColorStop(1,'rgba(80,80,255,0.5)');
   ctx.fillStyle=phGrad;
   ctx.fillRect(0,0,canvas.width,barH);
-  // marker for current pH
+
   const phX = (envAcid/14)*canvas.width;
   ctx.fillStyle='#fff';
   ctx.fillRect(phX-1,0,2,barH+3);
 
-  for(let step=0;step<simSpeed;step++){
+  // Akkumulaattoripohjainen simulaatiosilmukka fysiikan säästämiseksi
+  simAccumulator += simSpeed;
+  while(simAccumulator >= 1.0){
     spawnNutrients();
     for(const s of seeds) s.update();
     seeds=seeds.filter(s=>s.alive);
@@ -824,9 +1100,9 @@ function loop(){
     creatures=creatures.filter(c=>c.alive);
     updateParticles();
     if(creatures.length>maxCreatures) creatures.splice(0,creatures.length-maxCreatures);
+    simAccumulator -= 1.0;
   }
 
-  // Draw nutrients
   for(const n of nutrients) n.draw();
 
   drawParticles();
@@ -837,12 +1113,69 @@ function loop(){
     selectedCreature.selected=false; selectedCreature=null; showDNA(null);
   }
 
+  updateLiveDNA();
+
   document.getElementById('st-c').textContent=creatures.length;
   document.getElementById('st-s').textContent=seeds.length;
   document.getElementById('st-g').textContent=generation;
   document.getElementById('st-e').textContent=battles;
   document.getElementById('st-n').textContent=nutrients.length;
   document.getElementById('gen-counter').textContent='GEN '+encB9(generation);
+}
+
+// ============================================================
+// LIVE DNA UPDATE IN REALTIME
+// ============================================================
+function updateLiveDNA(){
+  if(!selectedCreature) return;
+  const cr = selectedCreature;
+  const t = cr.t;
+
+  const dValEnergy = document.getElementById('dna-val-energy');
+  if(dValEnergy) dValEnergy.textContent = Math.round(cr.energy) + '/' + cr.energyMax;
+
+  const dValPct = document.getElementById('dna-val-energy-pct');
+  if(dValPct) dValPct.textContent = Math.round(cr.energy / cr.energyMax * 100) + '%';
+
+  const dValAge = document.getElementById('dna-val-age');
+  if(dValAge) dValAge.textContent = cr.age + ' t';
+
+  // Päivitetään dynaaminen koko ja kasvuprosentti livenä
+  const dValSize = document.getElementById('dna-val-size');
+  if(dValSize) dValSize.textContent = (t.bodyR * cr.growth).toFixed(1) + 'px (' + Math.round(cr.growth*100) + '%)';
+
+  const dValPh = document.getElementById('dna-val-ph');
+  if(dValPh){
+    const lo = (t.acidCenter - t.acidWidth).toFixed(1);
+    const hi = (t.acidCenter + t.acidWidth).toFixed(1);
+    const inRange = envAcid >= t.acidCenter - t.acidWidth && envAcid <= t.acidCenter + t.acidWidth;
+    dValPh.textContent = envAcid.toFixed(1) + (inRange ? ' \u2713 OK' : ' \u26a0 VAHINKO');
+    dValPh.style.color = inRange ? 'var(--accent)' : 'var(--accent2)';
+  }
+
+  // Päivitetään lämpötilatilanne livenä
+  const dValTemp = document.getElementById('dna-val-temp');
+  if(dValTemp){
+    const lo = (t.tempCenter - t.tempWidth).toFixed(1);
+    const hi = (t.tempCenter + t.tempWidth).toFixed(1);
+    const inRange = envTemp >= t.tempCenter - t.tempWidth && envTemp <= t.tempCenter + t.tempWidth;
+    dValTemp.textContent = envTemp.toFixed(1) + '°C' + (inRange ? ' \u2713 OK' : ' \u26a0 VAHINKO');
+    dValTemp.style.color = inRange ? 'var(--accent)' : 'var(--accent2)';
+  }
+
+  const pc = document.getElementById('dna-preview-canvas');
+  if(pc){
+    const px = pc.getContext('2d');
+    px.fillStyle = '#080d1a';
+    px.fillRect(0,0,110,90);
+    px.save();
+    px.translate(55,45);
+    // Esikatselukangas skaalataan myös olion nykyisen koon/kasvun mukaan
+    const scale = Math.min(1.2, 22 / t.bodyR) * 0.72 * cr.growth;
+    px.scale(scale, scale);
+    cr._drawBody(t, false, px);
+    px.restore();
+  }
 }
 
 // ============================================================
@@ -855,10 +1188,10 @@ function showDNA(cr){
   ph.style.display='none'; ct.style.display='block'; ct.innerHTML='';
   const t=cr.t;
 
-  function field(container,l,v,col){
+  function field(container,l,v,col,valId){
     const row=document.createElement('div');
     row.className='dna-field';
-    let vh=`<span class="dna-field-value">${v}`;
+    let vh=`<span class="dna-field-value" ${valId ? `id="${valId}"` : ''}>${v}`;
     if(col) vh+=`<span class="color-swatch" style="background:${col}"></span>`;
     vh+=`</span>`;
     row.innerHTML=`<span class="dna-field-label">${l}</span>${vh}`;
@@ -887,40 +1220,16 @@ function showDNA(cr){
     ct.appendChild(d);
   }
 
-  // Preview
+  // Preview Canvas
   const pDiv=document.createElement('div');
   pDiv.style.cssText='display:flex;justify-content:center;padding:8px;background:#0a1020;border:1px solid #1a2540;margin-bottom:5px;border-radius:2px;';
   const pc=document.createElement('canvas');
+  pc.id = 'dna-preview-canvas';
   pc.width=110; pc.height=90;
-  const px=pc.getContext('2d');
-  px.fillStyle='#080d1a'; px.fillRect(0,0,110,90);
-  px.save(); px.translate(55,48); px.scale(0.72,0.72);
-  // draw limbs
-  const tl=t.segments*t.limbsPerSeg;
-  px.strokeStyle=t.limbColor; px.lineWidth=t.limbW; px.lineCap='round';
-  for(let i=0;i<tl;i++){
-    const b=(i/tl)*Math.PI*2;
-    px.beginPath();
-    px.moveTo(Math.cos(b)*t.bodyR*0.62, Math.sin(b)*t.bodyR*0.62);
-    px.lineTo(Math.cos(b)*(t.bodyR*0.62+t.limbLen*0.7), Math.sin(b)*(t.bodyR*0.62+t.limbLen*0.7));
-    px.stroke();
-  }
-  const sp=t.bodyR*0.36;
-  for(let s=0;s<t.segments;s++){
-    const ox=(s-(t.segments-1)/2)*sp;
-    const sr=s===0?t.bodyR:t.segR;
-    px.save(); px.translate(ox,0);
-    px.fillStyle=t.bodyColor;
-    px.beginPath(); px.arc(0,0,sr,0,Math.PI*2); px.fill();
-    px.strokeStyle='rgba(255,255,255,0.1)'; px.lineWidth=0.8; px.stroke();
-    if(s===0){
-      px.fillStyle='#eef'; px.beginPath(); px.arc(sr*0.37,-sr*0.21,t.eyeSize,0,Math.PI*2); px.fill();
-      px.fillStyle='#111'; px.beginPath(); px.arc(sr*0.41,-sr*0.21,t.eyeSize*0.52,0,Math.PI*2); px.fill();
-    }
-    px.restore();
-  }
-  px.restore();
-  pDiv.appendChild(pc); ct.appendChild(pDiv);
+  pDiv.appendChild(pc);
+  ct.appendChild(pDiv);
+
+  setTimeout(() => updateLiveDNA(), 0);
 
   sec('VARIT', d=>{
     field(d,'Keho RGB',t.bodyRGB.join(','),t.bodyColor);
@@ -931,13 +1240,17 @@ function showDNA(cr){
   sec('RAKENNE', d=>{
     field(d,'Segmentit',t.segments);
     field(d,'Raajoja/seg',t.limbsPerSeg);
-    field(d,'Koko',t.bodyR.toFixed(1)+'px');
+    field(d,'Koko','—',null,'dna-val-size');
     field(d,'Raajojen pit.',t.limbLen.toFixed(1)+'px');
     field(d,'Segm. muoto',t.segShape);
     field(d,'Kuvio',t.pattern);
     field(d,'DNA geeneja',cr.dna.length);
     field(d,'Lisaosia',t.extParts.length);
-  }, [9,10,11,12,13,25,23]);
+    field(d,'Hanta',t.tailType > 0 ? (t.tailType < 5 ? 'evahanta' : 'piikikhanta') : 'ei ole');
+    field(d,'Tuntosarvet',t.antennae > 0 ? 'kylla' : 'ei');
+    field(d,'Piikkisuoja',t.spikeShield > 0 ? t.spikeShield+'/8' : 'ei ole');
+    field(d,'Neonhohto',t.neonGlow > 0 ? t.neonGlow+'/8' : 'ei ole');
+  }, [9,10,11,12,13,25,23,33,34,35,32]);
 
   sec('LIIKE', d=>{
     field(d,'Liikkuu',t.moves?'kylla':'ei');
@@ -949,9 +1262,11 @@ function showDNA(cr){
   sec('TAISTELU & ENERGIA', d=>{
     field(d,'Vahvuus',t.strength+'/8');
     field(d,'Hyokkays',t.attack+'/8');
-    field(d,'Energia',Math.round(cr.energy)+'/'+cr.energyMax);
-    field(d,'Energiaprosentti',Math.round(cr.energy/cr.energyMax*100)+'%');
-  }, [18,19,24]);
+    field(d,'Aggressiivisuus',t.aggressiveness+'/8');
+    field(d,'Suojelevaisuus',t.protectiveness+'/8');
+    field(d,'Energia',Math.round(cr.energy)+'/'+cr.energyMax,null,'dna-val-energy');
+    field(d,'Energiaprosentti',Math.round(cr.energy/cr.energyMax*100)+'%',null,'dna-val-energy-pct');
+  }, [18,19,29,30,24]);
 
   sec('HAPPAMUUS & RAVINTEET', d=>{
     const lo=(t.acidCenter-t.acidWidth).toFixed(1);
@@ -959,17 +1274,30 @@ function showDNA(cr){
     const inRange=envAcid>=t.acidCenter-t.acidWidth && envAcid<=t.acidCenter+t.acidWidth;
     field(d,'pH-keskus',t.acidCenter.toFixed(1));
     field(d,'pH-toleranssi',lo+' – '+hi);
-    field(d,'Ympariston pH',envAcid.toFixed(1)+(inRange?' \u2713 OK':' \u26a0 VAHINKO'));
+    field(d,'Ympariston pH',envAcid.toFixed(1)+(inRange?' \u2713 OK':' \u26a0 VAHINKO'),null,'dna-val-ph');
     field(d,'Ravinto-absorptio',t.nutrientAbsorb+'/8');
-  }, [26,27,28]);
+    field(d,'H-mutaatiomuoto',t.acidVis+'/8');
+  }, [26,27,28,31]);
+
+  // Uusi lämpötilan sietokyvyn osio
+  sec('LAMPOTILAN SIETO', d=>{
+    const lo=(t.tempCenter-t.tempWidth).toFixed(1);
+    const hi=(t.tempCenter+t.tempWidth).toFixed(1);
+    const inRange=envTemp>=t.tempCenter-t.tempWidth && envTemp<=t.tempCenter+t.tempWidth;
+    field(d,'Lämpötilakeskus',t.tempCenter.toFixed(1)+'°C');
+    field(d,'Toleranssiväli',lo+'°C – '+hi+'°C');
+    field(d,'Ympäristön lämpö',envTemp.toFixed(1)+'°C'+(inRange?' \u2713 OK':' \u26a0 VAHINKO'),null,'dna-val-temp');
+    field(d,'Sopeutumatyyppi', t.tempCenter <= 15 ? 'Kylmänsuosija' : (t.tempCenter >= 55 ? 'Kuumansuosija' : 'Lauhkea'));
+  }, [36,37,38]);
 
   sec('LISAANTYMINEN', d=>{
     field(d,'Siemensyke',t.breedRate+' t');
     field(d,'Siemenia/syke',t.breedCnt);
     field(d,'Sukupolvi',cr.gen);
-    field(d,'Ika',cr.age+' t');
+    field(d,'Ika',cr.age+' t',null,'dna-val-age');
   }, [20,21]);
 
+  // Dynamic lisäosa-tiedot, jotka näyttävät myös uudet sisäkkäiset lapsi-lisäosat
   if(t.extParts.length>0){
     for(let e=0;e<t.extParts.length;e++){
       const ep=t.extParts[e];
@@ -980,11 +1308,11 @@ function showDNA(cr){
         field(d,'Vari','—',`rgb(${ep.r},${ep.gv},${ep.b})`);
         field(d,'Alijatkeita',ep.subLimbs);
         if(ep.subLimbs>0) field(d,'Subjatkeen pit.',ep.subLen.toFixed(1)+'px');
+        field(d,'Sisäkkäiset lisäosat',ep.hasChild ? `Kyllä (${ep.childShape})` : 'Ei');
       }, Array.from({length:EXT_BLOCK},(_,i)=>o+i));
     }
   }
 
-  // Full DNA
   const fs=document.createElement('div');
   fs.className='dna-section';
   fs.innerHTML=`<div class="dna-section-title">TAYSI DNA (${cr.dna.length} geenia)</div>`;
@@ -1011,7 +1339,7 @@ function handleClick(e){
   for(const c of creatures){
     if(c.dying) continue;
     const d=Math.hypot(c.x-cx, c.y-cy);
-    if(d<c.t.bodyR+14 && d<best){ best=d; hit=c; }
+    if(d<c.getActiveRadius()+14 && d<best){ best=d; hit=c; }
   }
   if(selectedCreature) selectedCreature.selected=false;
   selectedCreature=hit||null;
@@ -1027,9 +1355,18 @@ function wireSlider(slId,vlId,suffix,cb){
   sl.addEventListener('input',()=>{ const v=parseFloat(sl.value); vl.textContent=v+suffix; cb(v); });
 }
 wireSlider('sl-mutation','vl-mutation','',v=>mutStrength=v);
-wireSlider('sl-speed','vl-speed','x',v=>simSpeed=Math.floor(v));
+
+// Nopeuden dynaaminen säädin (0.1x ... 12.0x)
+(function(){
+  const sl=document.getElementById('sl-speed'), vl=document.getElementById('vl-speed');
+  sl.addEventListener('input',()=>{
+    simSpeed = parseFloat(sl.value) / 10;
+    vl.textContent = simSpeed.toFixed(1) + 'x';
+  });
+})();
+
 wireSlider('sl-max','vl-max','',v=>maxCreatures=Math.floor(v));
-// Acid slider: range 0-140 maps to pH 0.0-14.0
+
 (function(){
   const sl=document.getElementById('sl-acid'), vl=document.getElementById('vl-acid');
   sl.addEventListener('input',()=>{
@@ -1037,12 +1374,46 @@ wireSlider('sl-max','vl-max','',v=>maxCreatures=Math.floor(v));
     vl.textContent=envAcid.toFixed(1);
   });
 })();
+
+// Lämpötilan uusi säädin
+(function(){
+  const sl=document.getElementById('sl-temp'), vl=document.getElementById('vl-temp');
+  sl.addEventListener('input',()=>{
+    envTemp=parseFloat(sl.value);
+    vl.textContent=envTemp.toFixed(1) + '°C';
+  });
+})();
+
 wireSlider('sl-nutrient','vl-nutrient','',v=>nutrientDensity=Math.floor(v));
 
 document.getElementById('btn-add').addEventListener('click',()=>spawnPrime());
-document.getElementById('btn-clear').addEventListener('click',()=>{
+
+const modal = document.getElementById('modal-confirm');
+const btnClear = document.getElementById('btn-clear');
+const btnConfirmYes = document.getElementById('btn-confirm-yes');
+const btnConfirmNo = document.getElementById('btn-confirm-no');
+
+btnClear.addEventListener('click', () => {
+  modal.style.display = 'flex';
+  void modal.offsetWidth;
+  modal.style.opacity = '1';
+  modal.style.pointerEvents = 'auto';
+});
+
+function closeModal() {
+  modal.style.opacity = '0';
+  modal.style.pointerEvents = 'none';
+  setTimeout(() => {
+    modal.style.display = 'none';
+  }, 200);
+}
+
+btnConfirmNo.addEventListener('click', closeModal);
+
+btnConfirmYes.addEventListener('click', () => {
   creatures=[]; seeds=[]; particles.length=0; nutrients=[];
   selectedCreature=null; showDNA(null); generation=0; battles=0;
+  closeModal();
 });
 
 loop();
